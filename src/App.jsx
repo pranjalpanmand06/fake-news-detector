@@ -19,39 +19,56 @@ export default function App() {
 
       const data = await res.json();
       setResult(data);
-    } catch (err) {
-      alert("Error checking news");
+    } catch {
+      alert("Error analyzing news");
     }
 
     setLoading(false);
   };
 
   return (
-    <div style={{ padding: 20 }}>
-      <h2>Fake News Detector</h2>
+    <div className="container">
+      <div className="card">
+        <h1 className="title">🛡️ Fake News Detector</h1>
 
-      <textarea
-        rows={6}
-        style={{ width: "100%" }}
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        placeholder="Enter news..."
-      />
+        <textarea
+          className="textarea"
+          placeholder="Paste your news here..."
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+        />
 
-      <br /><br />
+        <button className="button" onClick={checkNews}>
+          {loading ? "Analyzing..." : "Analyze"}
+        </button>
 
-      <button onClick={checkNews} disabled={loading}>
-        {loading ? "Checking..." : "Check"}
-      </button>
+        {result && (
+          <div className="result">
+            <h2 style={{
+              color: result.verdict === "True" ? "#4ade80" : "#f87171"
+            }}>
+              {result.verdict === "True" ? "✅ Real News" : "❌ Fake News"}
+            </h2>
 
-      {result && (
-        <div style={{ marginTop: 20 }}>
-          <h3>
-            {result.verdict === "True" ? "✅ True" : "❌ Fake"}
-          </h3>
-          <p>Confidence: {result.confidence}%</p>
-        </div>
-      )}
+            <div className="bar">
+              <div
+                className="fill"
+                style={{
+                  width: `${result.confidence}%`,
+                  background:
+                    result.verdict === "True"
+                      ? "#4ade80"
+                      : "#f87171"
+                }}
+              />
+            </div>
+
+            <p style={{ marginTop: "10px" }}>
+              Confidence: {result.confidence}%
+            </p>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
